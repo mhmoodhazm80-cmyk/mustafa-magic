@@ -1,0 +1,381 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-22T00:00:00.000Z",
+  "settings": {
+    "brandName": "مصطفى ماجك",
+    "tagline": "بيت الألعاب السحرية والخدع البصرية والمقالب الاحترافية",
+    "logoUrl": "/src/assets/images/mostafa_magic_logo_1797650809862.jpg",
+    "heroImageUrl": "/src/assets/images/magic_hero_stage_1797953545185.jpg",
+    "heroKicker": "إصدارات المسرح وخفة اليد",
+    "heroTitle": "أدوات الخداع التي تصنع دهشة لا تُنسى",
+    "heroSubtitle": "تشكيلة مختارة من أوراق اللعب المذهبة، أدوات خفة اليد، قراءة الأفكار، والمقالب المتقنة للمبتدئين والمحترفين مع شحن مباشر إلى باب منزلك.",
+    "heroCtaText": "تصفح المنتجات",
+    "announcementEnabled": true,
+    "announcementText": "شحن مجاني داخل مصر للطلبات التي تتجاوز 1500 جنيه مصري",
+    "currency": "EGP",
+    "currencyLabel": "ج.م",
+    "freeShippingThreshold": 1500,
+    "defaultShippingFee": 75,
+    "handlingFee": 0,
+    "contactPhone": "01000000000",
+    "contactEmail": "info@mostafamagic.com",
+    "contactAddress": "القاهرة، مصر — شحن لجميع المحافظات والدول العربية",
+    "workingHours": "يومياً من 12 ظهراً حتى 10 مساءً",
+    "aboutTitle": "عن مصطفى ماجك",
+    "aboutBody": "بدأت رحلة مصطفى ماجك من شغف حقيقي بفن الخداع المسرحي وألعاب خفة اليد. كل قطعة داخل المتجر تُفحص وتُجرَّب عملياً قبل شحنها لتضمن لك جودة خامات تليق بالعرض أمام الجمهور أو الأصدقاء، مع إرشادات أداء واضحة ومباشرة.",
+    "magicIntroEnabled": true,
+    "social": {
+      "instagram": "https://instagram.com/",
+      "tiktok": "https://tiktok.com/",
+      "youtube": "https://youtube.com/",
+      "facebook": "https://facebook.com/",
+      "whatsapp": "201000000000",
+      "telegram": "https://t.me/"
+    },
+    "payment": {
+      "cashWalletNumber": "01000000000",
+      "cashWalletLabel": "فودافون كاش / محافظ إلكترونية",
+      "instapayHandle": "mostafamagic@instapay",
+      "bankDetails": "البنك الأهلي المصري — يمكن تحديث بيانات الحساب من لوحة الإدارة",
+      "instructions": "عند التحويل عبر كاش أو انستاباي يرجى كتابة رقم التحويل أو آخر 4 أرقام من المحفظة المحول منها لتأكيد الطلب بسرعة.",
+      "allowCod": true,
+      "allowCashWallet": true,
+      "allowInstapay": true,
+      "allowBankTransfer": true
+    },
+    "shippingCountries": [
+      {
+        "id": "eg",
+        "name": "مصر",
+        "code": "EG",
+        "fee": 65,
+        "estimatedDays": "2 - 4 أيام عمل",
+        "codAllowed": true,
+        "enabled": true
+      },
+      {
+        "id": "sa",
+        "name": "المملكة العربية السعودية",
+        "code": "SA",
+        "fee": 350,
+        "estimatedDays": "5 - 8 أيام عمل",
+        "codAllowed": false,
+        "enabled": true
+      },
+      {
+        "id": "ae",
+        "name": "الإمارات العربية المتحدة",
+        "code": "AE",
+        "fee": 320,
+        "estimatedDays": "5 - 7 أيام عمل",
+        "codAllowed": false,
+        "enabled": true
+      },
+      {
+        "id": "kw",
+        "name": "الكويت",
+        "code": "KW",
+        "fee": 340,
+        "estimatedDays": "5 - 8 أيام عمل",
+        "codAllowed": false,
+        "enabled": true
+      },
+      {
+        "id": "jo",
+        "name": "الأردن",
+        "code": "JO",
+        "fee": 260,
+        "estimatedDays": "4 - 7 أيام عمل",
+        "codAllowed": false,
+        "enabled": true
+      },
+      {
+        "id": "qa",
+        "name": "قطر",
+        "code": "QA",
+        "fee": 350,
+        "estimatedDays": "5 - 9 أيام عمل",
+        "codAllowed": false,
+        "enabled": true
+      }
+    ],
+    "categories": [
+      "أوراق لعب",
+      "خفة يد",
+      "خدع بصرية",
+      "مقالب",
+      "قراءة أفكار",
+      "مجموعات كاملة"
+    ],
+    "faqs": [
+      {
+        "id": "faq_1",
+        "question": "هل تأتي الألعاب مع شرح لطريقة الأداء؟",
+        "answer": "نعم، كل خدعة أو مجموعة تحتوي على إرشادات أداء واضحة ومبسطة تمكّنك من إتقانها في وقت قصير."
+      },
+      {
+        "id": "faq_2",
+        "question": "كيف تُحتسب مصاريف الشحن؟",
+        "answer": "تُضاف مصاريف الشحن تلقائياً في صفحة السلة وإتمام الطلب حسب البلد الذي تختاره، كما تحصل على شحن مجاني داخل مصر عند تجاوز الحد المحدد."
+      },
+      {
+        "id": "faq_3",
+        "question": "هل يمكن الدفع عبر فودافون كاش أو انستاباي؟",
+        "answer": "بالتأكيد. ستظهر لك بيانات التحويل مباشرة داخل صفحة إتمام الطلب، وبعد إدخال مرجع التحويل نراجع الطلب ونبدأ التجهيز فوراً."
+      },
+      {
+        "id": "faq_4",
+        "question": "كيف أتابع حالة طلبي بعد الشراء؟",
+        "answer": "من صفحة تتبع الطلب في القائمة العلوية، أدخل رقم الطلب ورقم الهاتف المستخدم عند الشراء لتظهر لك أحدث حالة شحن فوراً."
+      }
+    ]
+  },
+  "products": [
+    {
+      "id": "prod_nocturna_deck",
+      "slug": "nocturna-gold-deck",
+      "name": "كوتشينة نوكتورنا المذهبة",
+      "subtitle": "إصدار جامعي مذهب بحواف معدنية",
+      "category": "أوراق لعب",
+      "difficulty": "متوسط",
+      "price": 480,
+      "compareAtPrice": 620,
+      "images": [
+        "/src/assets/images/product_luxury_cards_1797953545197.jpg",
+        "/src/assets/images/magic_hero_stage_1797953545185.jpg"
+      ],
+      "shortDescription": "أوراق لعب فاخرة مطبوعة برقائق ذهبية وملمس انسيابي مثالي للحركات السريعة والفرش المسرحي.",
+      "fullDescription": "تم تصميم مجموعة نوكتورنا المذهبة خصيصاً لهواة خفة اليد والمحترفين الذين يبحثون عن مظهر يخطف الأنظار مع أداء ميكانيكي دقيق.\n\nتتميز البطاقات بطبقة خارجية متوازنة تسمح بسهولة الفرش والمراوح والقطع الهوائي، بينما يضفي التصميم الأسود المطفي مع الحواف الذهبية حضوراً مسرحياً قوياً تحت الإضاءة القريبة أو إضاءة المسرح.\n\nتأتي في علبة بارزة النقش تحمي الأوراق من الرطوبة والانحناء أثناء التنقل.",
+      "whatsIncluded": [
+        "52 ورقة لعب كاملة مع 2 جوكر خاص",
+        "علبة حفظ فاخرة بارزة النقش",
+        "ورقة تعريفية لنقطة البداية في خدعة الكشف السريع"
+      ],
+      "stock": 24,
+      "hasColors": true,
+      "colors": [
+        {
+          "id": "col_obsidian_gold",
+          "name": "أسود ذهبي",
+          "hex": "#C9A44C",
+          "stock": 14
+        },
+        {
+          "id": "col_royal_crimson",
+          "name": "أحمر قرمزي",
+          "hex": "#7F1D1D",
+          "stock": 6
+        },
+        {
+          "id": "col_deep_emerald",
+          "name": "أخضر زمردي",
+          "hex": "#14532D",
+          "stock": 4
+        }
+      ],
+      "featured": true,
+      "active": true,
+      "sku": "MM-CRD-001",
+      "weightGrams": 115,
+      "performanceTime": "3 - 7 دقائق",
+      "createdAt": "2026-12-10T10:00:00.000Z"
+    },
+    {
+      "id": "prod_ebony_wand",
+      "slug": "ebony-brass-wand",
+      "name": "عصا الأبنوس والنحاس السحرية",
+      "subtitle": "خشب أبنوس طبيعي بأطراف نحاسية مصقولة",
+      "category": "خفة يد",
+      "difficulty": "مبتدئ",
+      "price": 650,
+      "compareAtPrice": 790,
+      "images": [
+        "/src/assets/images/product_floating_wand_1797953546214.jpg"
+      ],
+      "shortDescription": "عصا كلاسيكية متوازنة الوزن تمنحك سيطرة كاملة على حركات الدوران والاختفاء والتوجيه المسرحي.",
+      "fullDescription": "صُنعت عصا الأبنوس والنحاس بعناية فائقة لتكون مركز الجاذبية في عروضك القريبة والمسرحية.\n\nالوزن موزع بدقة بين الطرفين النحاسيين المصقولين، ما يجعل حركات التدوير والارتكاز تبدو انسيابية وطبيعية تماماً أمام المشاهدين.\n\nمناسبة للساحر المبتدئ في أول عروضه كما تناسب المحترفين الباحثين عن قطعة دائمة تدوم لسنوات.",
+      "whatsIncluded": [
+        "عصا أبنوس بأطراف نحاسية صلبة بطول 34 سم",
+        "حافظة قماشية سوداء مبطنة",
+        "دليل أساسي لثلاث حركات استعراضية"
+      ],
+      "stock": 15,
+      "hasColors": true,
+      "colors": [
+        {
+          "id": "col_ebony_brass",
+          "name": "أبنوس ونحاس",
+          "hex": "#A68438",
+          "stock": 9
+        },
+        {
+          "id": "col_walnut_silver",
+          "name": "جوز وفضي",
+          "hex": "#9CA3AF",
+          "stock": 6
+        }
+      ],
+      "featured": true,
+      "active": true,
+      "sku": "MM-WND-002",
+      "weightGrams": 180,
+      "performanceTime": "متعددة الاستخدام",
+      "createdAt": "2026-12-11T10:00:00.000Z"
+    },
+    {
+      "id": "prod_guild_coins",
+      "slug": "illusionist-coin-set",
+      "name": "طقم عملات قراءة الأفكار وخفة اليد",
+      "subtitle": "5 عملات معدنية متقنة مع كيس مخملي",
+      "category": "قراءة أفكار",
+      "difficulty": "محترف",
+      "price": 540,
+      "compareAtPrice": 680,
+      "images": [
+        "/src/assets/images/product_mentalism_coins_1797953544381.jpg"
+      ],
+      "shortDescription": "عملات معدنية بنقوش بارزة وحواف مدروسة لسهولة الإخفاء والتحويل والظهور المباغت.",
+      "fullDescription": "تمثل هذه المجموعة اختياراً مثالياً لعروض السحر القريب (Close-Up) وخدع الانتقال بين الأيدي.\n\nالحواف المنحوتة تمنحك قبضة ثابتة وهادئة بدون إصدار صوت غير مرغوب فيه، بينما يضمن الوزن الثقيل توازناً ملموساً عند كل حركة.\n\nتُحفظ العملات داخل كيس مخملي فاخر برباط محكم يحافظ على لمعانها.",
+      "whatsIncluded": [
+        "5 عملات معدنية بنقوش كلاسيكية متباينة",
+        "كيس مخملي أسود برباط",
+        "شرح روتين انتقال العملة بين اليدين"
+      ],
+      "stock": 18,
+      "hasColors": true,
+      "colors": [
+        {
+          "id": "col_mixed_antique",
+          "name": "فضي ونحاسي عتيق",
+          "hex": "#B89B5E",
+          "stock": 12
+        },
+        {
+          "id": "col_silver_only",
+          "name": "فضي مطفي",
+          "hex": "#A8A29E",
+          "stock": 6
+        }
+      ],
+      "featured": true,
+      "active": true,
+      "sku": "MM-CON-003",
+      "weightGrams": 140,
+      "performanceTime": "4 - 8 دقائق",
+      "createdAt": "2026-12-12T10:00:00.000Z"
+    },
+    {
+      "id": "prod_mystery_box",
+      "slug": "walnut-mystery-prank-box",
+      "name": "صندوق اللغز والمقلب الخشبي",
+      "subtitle": "خشب جوز طبيعي بقفل سري ومفاجأة مدمجة",
+      "category": "مقالب",
+      "difficulty": "مبتدئ",
+      "price": 720,
+      "compareAtPrice": 890,
+      "images": [
+        "/src/assets/images/product_prank_box_1797953547564.jpg"
+      ],
+      "shortDescription": "صندوق خشبي أنيق يبدو مقفلاً ببساطة لكنه يخفي آلية ذكية تدهش وتضحك كل من يحاول فتحه.",
+      "fullDescription": "يجمع صندوق اللغز والمقلب الخشبي بين شكل قطعة الديكور الفاخرة ومتعة المقالب الذكية مع الأصدقاء والعائلة.\n\nيُقدَّم الصندوق للمتطوع مع تحدي فتحه للحصول على الهدية بالداخل، لتبدأ سلسلة من اللحظات الطريفة بسبب آلية الفتح الخفية.\n\nمصنوع من خشب الجوز المعالج مع قفل نحاسي عتيق يدوم طويلاً.",
+      "whatsIncluded": [
+        "صندوق خشب جوز مع قفل نحاسي",
+        "ورقة شرح آلية الفتح وإعادة الضبط السريع"
+      ],
+      "stock": 11,
+      "hasColors": false,
+      "colors": [],
+      "featured": true,
+      "active": true,
+      "sku": "MM-PRK-004",
+      "weightGrams": 420,
+      "performanceTime": "2 - 5 دقائق",
+      "createdAt": "2026-12-13T10:00:00.000Z"
+    },
+    {
+      "id": "prod_stage_silks",
+      "slug": "top-hat-stage-silks",
+      "name": "القبعة الكلاسيكية ومناديل الحرير المسرحية",
+      "subtitle": "قبعة ساتان سوداء مع 3 مناديل حرير أصلية",
+      "category": "خدع بصرية",
+      "difficulty": "متوسط",
+      "price": 980,
+      "compareAtPrice": 1200,
+      "images": [
+        "/src/assets/images/product_stage_silks_1797953547452.jpg"
+      ],
+      "shortDescription": "الرمز الخالد للسحر المسرحي: قبعة عالية التشطيب مع مناديل حريرية انسيابية لخدع الظهور والتبديل.",
+      "fullDescription": "تُعد القبعة الكلاسيكية ومناديل الحرير واحدة من أقوى وأكثر الأدوات تأثيراً بصرياً على المسرح أو أمام الكاميرا.\n\nتتميز المناديل بمرونة فائقة تسمح بضغطها وإخفائها بسهولة ثم خروجها بألوانها الزاهية: القرمزي والزمردي والذهبي.\n\nمثالية للحفلات، العروض المدرسية، وتصوير المحتوى المرئي.",
+      "whatsIncluded": [
+        "قبعة مسرحية كلاسيكية خامة ساتان أسود",
+        "3 مناديل حريرية (قرمزي، زمردي، ذهبي)",
+        "دليل ترتيب ظهور المناديل المتتابع"
+      ],
+      "stock": 9,
+      "hasColors": true,
+      "colors": [
+        {
+          "id": "col_tricolor",
+          "name": "ثلاثي الألوان",
+          "hex": "#C9A44C",
+          "stock": 5
+        },
+        {
+          "id": "col_crimson_set",
+          "name": "طقم قرمزي",
+          "hex": "#991B1B",
+          "stock": 4
+        }
+      ],
+      "featured": true,
+      "active": true,
+      "sku": "MM-STG-005",
+      "weightGrams": 510,
+      "performanceTime": "5 - 10 دقائق",
+      "createdAt": "2026-12-14T10:00:00.000Z"
+    },
+    {
+      "id": "prod_complete_kit",
+      "slug": "mostafa-master-kit",
+      "name": "مجموعة مصطفى ماجك المتكاملة",
+      "subtitle": "كوتشينة مذهبة + عصا أبنوس + عملات خفة يد",
+      "category": "مجموعات كاملة",
+      "difficulty": "متوسط",
+      "price": 1450,
+      "compareAtPrice": 1670,
+      "images": [
+        "/src/assets/images/magic_hero_stage_1797953545185.jpg",
+        "/src/assets/images/product_luxury_cards_1797953545197.jpg",
+        "/src/assets/images/product_floating_wand_1797953546214.jpg"
+      ],
+      "shortDescription": "باقة شاملة تجمع أهم 3 أدوات لتقديم عرض سحري متكامل لمدة تتجاوز 20 دقيقة بسعر مخفض.",
+      "fullDescription": "جهزنا لك هذه المجموعة الشاملة لتبدأ تقديم عرض متكامل ومقنع مباشرة دون الحاجة لشراء كل أداة منفردة.\n\nتضم الباقة كوتشينة نوكتورنا المذهبة، وعصا الأبنوس والنحاس، وطقم عملات خفة اليد في تغليف محكم مناسب للإهداء أيضاً.\n\nتمنحك وفراً فورياً وتغطي خدع الأوراق والعملات والتوجيه المسرحي.",
+      "whatsIncluded": [
+        "كوتشينة نوكتورنا المذهبة",
+        "عصا الأبنوس والنحاس السحرية",
+        "طقم عملات خفة اليد بالكيس المخملي",
+        "كتيب تسلسل عرض متكامل"
+      ],
+      "stock": 7,
+      "hasColors": false,
+      "colors": [],
+      "featured": true,
+      "active": true,
+      "sku": "MM-KIT-006",
+      "weightGrams": 490,
+      "performanceTime": "20+ دقيقة",
+      "createdAt": "2026-12-15T10:00:00.000Z"
+    }
+  ],
+  "coupons": [
+    {
+      "id": "cpn_magic10",
+      "code": "MAGIC10",
+      "type": "percent",
+      "value": 10,
+      "minSubtotal": 500,
+      "active": true
+    }
+  ],
+  "orders": []
+}

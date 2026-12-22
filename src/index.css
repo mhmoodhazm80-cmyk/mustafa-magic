@@ -1,0 +1,427 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --mm-bg: #09090b;
+  --mm-surface: #121216;
+  --mm-surface-elevated: #18181d;
+  --mm-surface-hover: #1e1e25;
+  --mm-border: rgba(201, 164, 76, 0.16);
+  --mm-border-strong: rgba(201, 164, 76, 0.42);
+  --mm-border-subtle: rgba(243, 239, 230, 0.08);
+  --mm-gold: #c9a44c;
+  --mm-gold-bright: #dfc071;
+  --mm-gold-dim: rgba(201, 164, 76, 0.12);
+  --mm-ink: #f3efe6;
+  --mm-ink-muted: #a69f92;
+  --mm-ink-subtle: #7a7469;
+  --mm-danger: #d45b5b;
+  --mm-success: #5ea981;
+  --mm-font-display: "Amiri", Georgia, serif;
+  --mm-font-body: "IBM Plex Sans Arabic", system-ui, -apple-system, sans-serif;
+  --mm-font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    background-color: var(--mm-bg);
+    color: var(--mm-ink);
+    font-family: var(--mm-font-body);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--mm-bg);
+    color: var(--mm-ink);
+    min-height: 100vh;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--mm-font-display);
+    text-wrap: balance;
+  }
+
+  .font-mono-num {
+    font-family: var(--mm-font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Custom hairline scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--mm-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(201, 164, 76, 0.28);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(201, 164, 76, 0.5);
+}
+
+/* Stage lighting background mesh */
+.stage-backdrop {
+  background-image:
+    radial-gradient(60% 50% at 50% 0%, rgba(201, 164, 76, 0.12) 0%, rgba(9, 9, 11, 0) 70%),
+    radial-gradient(35% 40% at 15% 25%, rgba(201, 164, 76, 0.06) 0%, rgba(9, 9, 11, 0) 70%);
+}
+
+/* Gold metallic sheen hover sweep (compositor transform only) */
+.brass-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.brass-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 244, 210, 0.24) 50%,
+    transparent 80%
+  );
+  transform: translateX(-140%);
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.brass-sheen:hover::after {
+  transform: translateX(140%);
+}
+
+/* Levitation animation for featured stage artifact */
+@keyframes mmLevitate {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+.animate-levitate {
+  animation: mmLevitate 5.5s ease-in-out infinite;
+}
+
+@keyframes mmOrbitSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-orbit-slow {
+  animation: mmOrbitSlow 36s linear infinite;
+}
+
+@keyframes mmOrbitReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+.animate-orbit-reverse {
+  animation: mmOrbitReverse 28s linear infinite;
+}
+
+/* Magic curtain intro phases */
+@keyframes mmLogoReveal {
+  0% {
+    opacity: 0;
+    transform: scale(0.72) rotateY(-120deg);
+    filter: blur(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotateY(0deg);
+    filter: blur(0px);
+  }
+}
+
+@keyframes mmLogoVanish {
+  0% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    filter: blur(0px);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.28) translateY(-30px) rotate(18deg);
+    filter: blur(14px);
+  }
+}
+
+@keyframes mmLogoReappear {
+  0% {
+    opacity: 0;
+    transform: scale(1.22) translateY(14px);
+    filter: blur(8px);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(0.98) translateY(-4px);
+    filter: blur(0px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    filter: blur(0px);
+  }
+}
+
+.mm-logo-reveal {
+  animation: mmLogoReveal 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.mm-logo-vanish {
+  animation: mmLogoVanish 0.55s cubic-bezier(0.7, 0, 0.84, 0) forwards;
+}
+
+.mm-logo-reappear {
+  animation: mmLogoReappear 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes mmCardFanLeft {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(0deg) scale(0.6);
+  }
+  100% {
+    opacity: 0.9;
+    transform: translate(-115%, -48%) rotate(-24deg) scale(0.94);
+  }
+}
+
+@keyframes mmCardFanRight {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(0deg) scale(0.6);
+  }
+  100% {
+    opacity: 0.9;
+    transform: translate(15%, -48%) rotate(24deg) scale(0.94);
+  }
+}
+
+.mm-card-fan-left {
+  animation: mmCardFanLeft 0.9s 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.mm-card-fan-right {
+  animation: mmCardFanRight 0.9s 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Smooth page enter */
+@keyframes mmStageEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-stage-enter {
+  animation: mmStageEnter 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* 3D playing card flip for interactive stage trick */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+/* Hairline magic divider */
+.magic-divider {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(201, 164, 76, 0.38) 50%,
+    transparent 100%
+  );
+}
+
+/* Ambient moving magic background animations */
+@keyframes mmSpotDriftA {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-110px, 70px, 0) scale(1.16);
+  }
+}
+
+@keyframes mmSpotDriftB {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(130px, -65px, 0) scale(1.12);
+  }
+}
+
+@keyframes mmSpotDriftC {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-85px, -55px, 0) scale(1.18);
+  }
+}
+
+@keyframes mmDriftCard1 {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(-14deg);
+  }
+  50% {
+    transform: translate3d(-18px, -26px, 0) rotate(-6deg);
+  }
+}
+
+@keyframes mmDriftCard2 {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(16deg);
+  }
+  50% {
+    transform: translate3d(20px, -22px, 0) rotate(8deg);
+  }
+}
+
+@keyframes mmDriftCard3 {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(-20deg);
+  }
+  50% {
+    transform: translate3d(-14px, 24px, 0) rotate(-10deg);
+  }
+}
+
+@keyframes mmDriftCard4 {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(12deg);
+  }
+  50% {
+    transform: translate3d(16px, 22px, 0) rotate(22deg);
+  }
+}
+
+@keyframes mmShimmerText {
+  0% {
+    background-position: 200% center;
+  }
+  100% {
+    background-position: -200% center;
+  }
+}
+
+.mm-ambient-spot-a {
+  animation: mmSpotDriftA 18s ease-in-out infinite;
+  will-change: transform;
+}
+
+.mm-ambient-spot-b {
+  animation: mmSpotDriftB 22s ease-in-out infinite;
+  will-change: transform;
+}
+
+.mm-ambient-spot-c {
+  animation: mmSpotDriftC 25s ease-in-out infinite;
+  will-change: transform;
+}
+
+.mm-drift-card-1 {
+  animation: mmDriftCard1 11s ease-in-out infinite;
+  will-change: transform;
+}
+
+.mm-drift-card-2 {
+  animation: mmDriftCard2 13s ease-in-out infinite;
+  will-change: transform;
+}
+
+.mm-drift-card-3 {
+  animation: mmDriftCard3 15s ease-in-out infinite;
+  will-change: transform;
+}
+
+.mm-drift-card-4 {
+  animation: mmDriftCard4 14s ease-in-out infinite;
+  will-change: transform;
+}
+
+.mm-gold-shimmer {
+  background: linear-gradient(90deg, #c9a44c 0%, #f5e2a8 35%, #c9a44c 65%, #9f7d2f 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: mmShimmerText 7s linear infinite;
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .animate-levitate,
+  .animate-orbit-slow,
+  .animate-orbit-reverse,
+  .mm-logo-reveal,
+  .mm-logo-vanish,
+  .mm-logo-reappear,
+  .mm-card-fan-left,
+  .mm-card-fan-right,
+  .animate-stage-enter,
+  .mm-ambient-spot-a,
+  .mm-ambient-spot-b,
+  .mm-ambient-spot-c,
+  .mm-drift-card-1,
+  .mm-drift-card-2,
+  .mm-drift-card-3,
+  .mm-drift-card-4,
+  .mm-gold-shimmer {
+    animation: none !important;
+  }
+
+  .mm-gold-shimmer {
+    color: #dfc071;
+    background: none;
+  }
+
+  .brass-sheen::after {
+    display: none;
+  }
+}
