@@ -38,39 +38,39 @@ function buildZipBuffer(entries: ZipEntry[]): Buffer {
 
     // Local file header (30 bytes + name)
     const localHeader = Buffer.alloc(30);
-    localHeader.writeUInt32LE(0x04034b50, 0); // signature
-    localHeader.writeUInt16LE(20, 4); // version needed
-    localHeader.writeUInt16LE(0x0800, 6); // UTF-8 flag
-    localHeader.writeUInt16LE(8, 8); // deflate method
-    localHeader.writeUInt16LE(0, 10); // mod time
-    localHeader.writeUInt16LE(0x5521, 12); // mod date
+    localHeader.writeUInt32LE(0x04034b50, 0);
+    localHeader.writeUInt16LE(20, 4);
+    localHeader.writeUInt16LE(0x0800, 6);
+    localHeader.writeUInt16LE(8, 8);
+    localHeader.writeUInt16LE(0, 10);
+    localHeader.writeUInt16LE(0x5521, 12);
     localHeader.writeUInt32LE(crc, 14);
     localHeader.writeUInt32LE(compressed.length, 18);
     localHeader.writeUInt32LE(uncompressed.length, 22);
     localHeader.writeUInt16LE(nameBuf.length, 26);
-    localHeader.writeUInt16LE(0, 28); // extra len
+    localHeader.writeUInt16LE(0, 28);
 
     localParts.push(localHeader, nameBuf, compressed);
 
     // Central directory header (46 bytes + name)
     const centralHeader = Buffer.alloc(46);
-    centralHeader.writeUInt32LE(0x02014b50, 0); // signature
-    centralHeader.writeUInt16LE(20, 4); // version made by
-    centralHeader.writeUInt16LE(20, 6); // version needed
-    centralHeader.writeUInt16LE(0x0800, 8); // UTF-8 flag
-    centralHeader.writeUInt16LE(8, 10); // deflate method
-    centralHeader.writeUInt16LE(0, 12); // mod time
-    centralHeader.writeUInt16LE(0x5521, 14); // mod date
+    centralHeader.writeUInt32LE(0x02014b50, 0);
+    centralHeader.writeUInt16LE(20, 4);
+    centralHeader.writeUInt16LE(20, 6);
+    centralHeader.writeUInt16LE(0x0800, 8);
+    centralHeader.writeUInt16LE(8, 10);
+    centralHeader.writeUInt16LE(0, 12);
+    centralHeader.writeUInt16LE(0x5521, 14);
     centralHeader.writeUInt32LE(crc, 16);
     centralHeader.writeUInt32LE(compressed.length, 20);
     centralHeader.writeUInt32LE(uncompressed.length, 24);
     centralHeader.writeUInt16LE(nameBuf.length, 28);
-    centralHeader.writeUInt16LE(0, 30); // extra len
-    centralHeader.writeUInt16LE(0, 32); // comment len
-    centralHeader.writeUInt16LE(0, 34); // disk number
-    centralHeader.writeUInt16LE(0, 36); // internal attrs
-    centralHeader.writeUInt32LE(0, 38); // external attrs
-    centralHeader.writeUInt32LE(offset, 42); // relative offset
+    centralHeader.writeUInt16LE(0, 30);
+    centralHeader.writeUInt16LE(0, 32);
+    centralHeader.writeUInt16LE(0, 34);
+    centralHeader.writeUInt16LE(0, 36);
+    centralHeader.writeUInt32LE(0, 38);
+    centralHeader.writeUInt32LE(offset, 42);
 
     centralParts.push(centralHeader, nameBuf);
     offset += localHeader.length + nameBuf.length + compressed.length;
@@ -78,7 +78,7 @@ function buildZipBuffer(entries: ZipEntry[]): Buffer {
 
   const centralDirSize = centralParts.reduce((s, b) => s + b.length, 0);
   const endRecord = Buffer.alloc(22);
-  endRecord.writeUInt32LE(0x06054b50, 0); // signature
+  endRecord.writeUInt32LE(0x06054b50, 0);
   endRecord.writeUInt16LE(0, 4);
   endRecord.writeUInt16LE(0, 6);
   endRecord.writeUInt16LE(entries.length, 8);
@@ -90,62 +90,63 @@ function buildZipBuffer(entries: ZipEntry[]): Buffer {
   return Buffer.concat([...localParts, ...centralParts, endRecord]);
 }
 
-const IGNORED_DIRS = new Set([
-  'node_modules',
-  'dist',
-  'build',
-  'release',
-  '.git',
-  'coverage',
-  '.vercel',
-]);
+const EXACT_FILES = [
+  'index.html',
+  'package.json',
+  'tsconfig.json',
+  'vercel.json',
+  'vite.config.ts',
+  '.env.example',
+  '.gitignore',
+  'server.ts',
+  'api/admin.ts',
+  'api/auth.ts',
+  'api/orders.ts',
+  'api/store.ts',
+  'lib/storeBackend.ts',
+  'lib/storeSchema.ts',
+  'lib/siteZipExport.ts',
+  'data/store-db.json',
+  'src/main.tsx',
+  'src/App.tsx',
+  'src/index.css',
+  'src/utils/storeApi.ts',
+  'src/components/MagicAmbientBackground.tsx',
+  'src/components/MagicCurtainIntro.tsx',
+  'src/components/MagicVisuals.tsx',
+];
 
-const IGNORED_REL_PREFIXES = ['public/downloads'];
+function addIfExists(rootDir: string, relPath: string, out: ZipEntry[]): void {
+  const absPath = path.join(rootDir, relPath);
+  if (!fs.existsSync(absPath)) return;
+  const stat = fs.statSync(absPath);
+  if (!stat.isFile()) return;
 
-const IGNORED_FILES = new Set(['.DS_Store', '.env', '.env.local', '.env.production', '.env.development']);
-
-function shouldIncludeFile(relPath: string): boolean {
-  const norm = relPath.replace(/\\/g, '/');
-  const base = path.basename(norm);
-  if (IGNORED_FILES.has(base)) return false;
-  if (base.startsWith('.env.') && base !== '.env.example') return false;
-  if (/\.(exe|deb|dmg|AppImage|msi|zip|log)$/i.test(base)) return false;
-  for (const prefix of IGNORED_REL_PREFIXES) {
-    if (norm === prefix || norm.startsWith(`${prefix}/`)) return false;
+  let data = fs.readFileSync(absPath);
+  if (relPath === 'data/store-db.json') {
+    try {
+      const parsed = JSON.parse(data.toString('utf8')) as Record<string, unknown>;
+      delete parsed.adminAuth;
+      data = Buffer.from(JSON.stringify(parsed, null, 2), 'utf8');
+    } catch {
+      // keep raw
+    }
   }
-  return true;
+  out.push({ name: relPath.replace(/\\/g, '/'), data });
 }
 
-function walkFiles(rootDir: string, currentDir: string, out: ZipEntry[]): void {
-  const dirents = fs.readdirSync(currentDir, { withFileTypes: true });
-  for (const dirent of dirents) {
-    if (dirent.isSymbolicLink()) continue;
-    const absPath = path.join(currentDir, dirent.name);
-    const relPath = path.relative(rootDir, absPath).replace(/\\/g, '/');
-
-    if (dirent.isDirectory()) {
-      if (IGNORED_DIRS.has(dirent.name)) continue;
-      if (IGNORED_REL_PREFIXES.includes(relPath)) continue;
-      walkFiles(rootDir, absPath, out);
-      continue;
-    }
-
-    if (!dirent.isFile() || !shouldIncludeFile(relPath)) continue;
-
-    let fileData = fs.readFileSync(absPath);
-
-    // Strip any local adminAuth secrets before exporting store-db.json
-    if (relPath === 'data/store-db.json') {
-      try {
-        const parsed = JSON.parse(fileData.toString('utf8')) as Record<string, unknown>;
-        delete parsed.adminAuth;
-        fileData = Buffer.from(JSON.stringify(parsed, null, 2), 'utf8');
-      } catch {
-        // Keep raw file if JSON parsing fails
-      }
-    }
-
-    out.push({ name: relPath, data: fileData });
+function addDirMatching(
+  rootDir: string,
+  relDir: string,
+  filter: (fileName: string) => boolean,
+  out: ZipEntry[]
+): void {
+  const absDir = path.join(rootDir, relDir);
+  if (!fs.existsSync(absDir)) return;
+  for (const dirent of fs.readdirSync(absDir, { withFileTypes: true })) {
+    if (!dirent.isFile()) continue;
+    if (!filter(dirent.name)) continue;
+    addIfExists(rootDir, `${relDir}/${dirent.name}`, out);
   }
 }
 
@@ -154,7 +155,22 @@ export function createSiteExportZip(rootDir = process.cwd()): {
   fileCount: number;
 } {
   const entries: ZipEntry[] = [];
-  walkFiles(rootDir, rootDir, entries);
+
+  for (const rel of EXACT_FILES) {
+    addIfExists(rootDir, rel, entries);
+  }
+
+  // All storefront & admin React components
+  addDirMatching(rootDir, 'src/components/store', (f) => /\.(tsx|ts)$/.test(f), entries);
+
+  // Only the Mostafa Magic store images (exclude old unrelated logos)
+  addDirMatching(
+    rootDir,
+    'src/assets/images',
+    (f) => /^(mostafa_magic_logo|magic_hero_stage|product_).*\.(jpg|jpeg|png|webp)$/i.test(f),
+    entries
+  );
+
   return {
     buffer: buildZipBuffer(entries),
     fileCount: entries.length,
